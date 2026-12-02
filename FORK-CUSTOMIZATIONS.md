@@ -13,4 +13,5 @@ All upstream Electron main/preload/cloud/renderer logic is kept intact so `git m
 
 ## Minimal Upstream Touch
 - `src/renderer/src/app/title-bar/window-control-buttons.tsx`: Returns `null` when `window.__MIDEA_WEB_RUNTIME__` is present so desktop window controls stay hidden in browser mode.
+- `src/renderer/src/app/title-bar/title-bar.tsx`: Uses `/favicon.svg?v=ac2` (Midea blue wall-mounted AC icon from Tabler `air-conditioning`, MIT) in Web mode instead of the desktop carrot icon.
 - `package.json` & `.gitignore`: Added `build:web` script and ignored `dist-web/`.
