@@ -1,0 +1,16 @@
+# Fork Customizations (`FEI352/midea-cloud-control`)
+
+Upstream: `https://github.com/auYeCoding/midea-cloud-control`
+
+All upstream Electron main/preload/cloud/renderer logic is kept intact so `git merge upstream/main` stays conflict-free.
+
+## Added Web Edition & PWA Layer
+- `src/web/electron-shim.ts`: Node.js runtime shim for `app.getPath('userData')`, AES-256-GCM `safeStorage` (0600 `secret.key`), and in-process `ipcMain.handle` registry.
+- `src/web/server.ts`: Zero-dependency Node 22 HTTP server exposing `/healthz`, `/api/rpc`, debounced state replication hook (`MIDEA_SYNC_CMD`), and static PWA frontend.
+- `src/web/web-api-bootstrap.ts` & `src/web/web-entry.tsx`: Browser `window.api` RPC bridge with automatic `cf-auth` 401 session reload and Service Worker registration.
+- `src/web/index.html`, `src/web/public/{manifest.webmanifest,sw.js,icon-*.png,apple-touch-icon.png}`: Responsive mobile/desktop PWA shell using upstream `resources/icon.png`.
+- `vite.web.config.ts` & `scripts/build-web-server.mjs`: Builds static frontend into `dist-web/public/` and single-file backend `dist-web/server.mjs` (`npm run build:web`).
+
+## Minimal Upstream Touch
+- `src/renderer/src/app/title-bar/window-control-buttons.tsx`: Returns `null` when `window.__MIDEA_WEB_RUNTIME__` is present so desktop window controls stay hidden in browser mode.
+- `package.json` & `.gitignore`: Added `build:web` script and ignored `dist-web/`.

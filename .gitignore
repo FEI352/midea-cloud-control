@@ -423,3 +423,6 @@ nohup.out
 
 # Claude Code 的本地个人设置
 .claude/settings.local.json
+
+# Self-hosted Web Edition build output
+dist-web/

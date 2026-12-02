@@ -11,9 +11,13 @@ import { useWindowMaximized } from './use-window-maximized'
  * 最小化, 最大化/还原, 关闭三个窗口控制按钮, 最大化按钮随窗口状态切换图标.
  * @returns 按钮组元素.
  */
-export function WindowControlButtons(): React.JSX.Element {
+export function WindowControlButtons(): React.JSX.Element | null {
   const { t } = useTranslation()
   const isMaximized = useWindowMaximized()
+
+  if (typeof window !== 'undefined' && '__MIDEA_WEB_RUNTIME__' in window) {
+    return null
+  }
 
   return (
     <>
