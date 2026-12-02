@@ -29,6 +29,44 @@ const DARK_CLASS_NAME = 'dark'
 const THEME_SWITCHING_CLASS_NAME = 'theme-switching'
 
 /**
+ * 与 tokens.semantic.css 中明暗 --background 对齐的 PWA 标题栏/状态栏主题色.
+ */
+const PWA_THEME_COLORS: Record<ResolvedTheme, string> = {
+  dark: '#0a0a0a',
+  light: '#ffffff'
+}
+
+/**
+ * 同步更新 PWA 窗口标题栏与移动端状态栏的 theme-color / apple-mobile-web-app-status-bar-style,
+ * 移除相互冲突的 media 属性使手动切明暗模式立即生效.
+ */
+function syncPwaThemeColor(theme: ResolvedTheme): void {
+  const color = PWA_THEME_COLORS[theme]
+  const metas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+  if (metas.length === 0) {
+    const meta = document.createElement('meta')
+    meta.name = 'theme-color'
+    meta.content = color
+    document.head.appendChild(meta)
+  } else {
+    metas.forEach((meta, idx) => {
+      if (idx === 0) {
+        meta.removeAttribute('media')
+        meta.content = color
+      } else {
+        meta.remove()
+      }
+    })
+  }
+  const appleBar = document.querySelector<HTMLMetaElement>(
+    'meta[name="apple-mobile-web-app-status-bar-style"]'
+  )
+  if (appleBar) {
+    appleBar.content = theme === 'dark' ? 'black-translucent' : 'default'
+  }
+}
+
+/**
  * ThemeProvider 的属性.
  */
 interface ThemeProviderProps {
@@ -66,6 +104,7 @@ function applyTheme(theme: ResolvedTheme): void {
   const root = document.documentElement
   root.classList.add(THEME_SWITCHING_CLASS_NAME)
   root.classList.toggle(DARK_CLASS_NAME, theme === 'dark')
+  syncPwaThemeColor(theme)
   window.getComputedStyle(document.body)
   setTimeout(() => root.classList.remove(THEME_SWITCHING_CLASS_NAME), 1)
 }

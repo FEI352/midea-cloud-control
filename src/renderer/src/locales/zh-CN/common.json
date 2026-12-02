@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "美的美居"
+    "name": "Midea"
   },
   "titleBar": {
     "minimize": "最小化",
@@ -11,7 +11,7 @@
     "switchToDark": "切换到暗色模式"
   },
   "auth": {
-    "title": "登录美的美居",
+    "title": "登录 Midea",
     "description": "使用美居账号登录",
     "methodPassword": "账号密码",
     "methodSms": "短信验证码",

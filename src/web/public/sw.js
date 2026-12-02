@@ -1,4 +1,4 @@
-const CACHE_NAME = 'midea-web-v1'
+const CACHE_NAME = 'midea-web-v2'
 
 self.addEventListener('install', () => {
   self.skipWaiting()
