@@ -14,7 +14,7 @@ export function TitleBar(): React.JSX.Element {
   const { t } = useTranslation()
   const iconSrc =
     typeof window !== 'undefined' && '__MIDEA_WEB_RUNTIME__' in window
-      ? '/favicon.svg?v=a3'
+      ? '/favicon.svg?v=a34'
       : appIcon
 
   return (

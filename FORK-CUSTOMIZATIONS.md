@@ -13,5 +13,5 @@ All upstream Electron main/preload/cloud/renderer logic is kept intact so `git m
 
 ## Minimal Upstream Touch
 - `src/renderer/src/app/title-bar/window-control-buttons.tsx`: Returns `null` when `window.__MIDEA_WEB_RUNTIME__` is present so desktop window controls stay hidden in browser mode.
-- `src/renderer/src/app/title-bar/title-bar.tsx`: Uses `/favicon.svg?v=a3` (porcelain-white re-graded official 美的美居 mark with deep cobalt glyph) in Web mode instead of the desktop carrot icon.
+- `src/renderer/src/app/title-bar/title-bar.tsx`: Uses `/favicon.svg?v=a34` (A3-4 dual-layer frosted ice-glaze white tile with luminous azure-to-cobalt official 美的美居 mark) in Web mode instead of the desktop carrot icon.
 - `package.json` & `.gitignore`: Added `build:web` script and ignored `dist-web/`.
